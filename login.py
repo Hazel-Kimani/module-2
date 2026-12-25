@@ -6,17 +6,41 @@ from tkinter import messagebox
 # from lesson2 import save_user, login_button
 
 
-def create_login_page(parent, show_signup):
+def load_users():
+    try:
+        with open("user.json", "r", encoding="utf-8") as file:
+            users = json.load(file)
+            return users if isinstance(users, dict) else {}
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def save_user(email, password, name):
+    users = load_users()
+    if email in users:
+        return False
+    users[email] = {"password": password, "name": name}
+    with open("user.json", "w", encoding="utf-8") as file:
+        json.dump(users, file, indent=4)
+    return True
+
+
+def check_login(email, password):
+    users = load_users()
+    user = users.get(email)
+    return bool(user and user.get("password") == password)
+
+
+def show_signup():
+    messagebox.showinfo("Sign up", "Signup page coming soon")
+
+
+def create_login_page(parent, signup_callback=None):
 
     PURPLE = "#A020F0"
-    DARK_PURPLE = "#330136"
     WHITE = "#FFFFFF"
     LIGHT_GREY = "#F8F8FC"
-
-    # window= tk.Tk()
-    # window.title("PHOENIX ENTERPRISES")
-    # window.geometry("900x550")
-
+    
     main_frame = tk.Frame(parent)
     main_frame.pack(fill="both", expand=True)
 
@@ -62,7 +86,7 @@ def create_login_page(parent, show_signup):
         entry.insert(0, placeholder)
         entry.pack(pady=8, padx=8)
 
-        def on_click(event):
+        def on_click(_event):
             if entry.get() == placeholder:
                 entry.delete(0, tk.END)
                 entry.config(fg="black", show="*" if placeholder == "Password" else "")
@@ -156,5 +180,5 @@ def create_login_page(parent, show_signup):
 
     show_login()
 
-    # window.mainloop()
+    
     return main_frame

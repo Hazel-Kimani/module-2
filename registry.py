@@ -142,8 +142,12 @@ def create_signup_page(parent, show_login):
             messagebox.showwarning("Password Error", "Passwords do not match.")
             password_entry.focus()
         else:
-            messagebox.showinfo("Create Account", f"Account created for {name}.")
-            reset_inputs()
+            if save_user(name, email, password):
+                messagebox.showinfo("Create Account", f"Account created for {name}.")
+                reset_inputs()
+            else:
+                messagebox.showwarning("Email Already Registered", "This email address is already in use.")
+                email_entry.focus()
 
     # ctk.CTkButton(
     #     form,
@@ -202,19 +206,36 @@ def create_signup_page(parent, show_login):
     )
     login_button.pack(side="left")
 
-    def save_user(email, password, name):
-        try:
-            with open("user.json", "r") as f:
-                users = json.load(f)
-        except :
-            users = {}
-            users[email] = {"name": name, "password": password}
-            with open("user.json", "w") as f:
-                json.dump(users, f)
-            print("User saved!")
-            
-        save_user(email.get(), password.get(), name.get())
+    def save_user(name, email, password):
+        user_file = Path(__file__).resolve().parent / "user.json"
 
-    # root.bind("<Return>", lambda event: register())
-    # root.mainloop()
+        try:
+            with user_file.open("r", encoding="utf-8") as file:
+                users = json.load(file)
+        except (FileNotFoundError, json.JSONDecodeError):
+            users = {}
+
+        if not isinstance(users, dict):
+            users = {}
+
+        email_key = email.lower()
+        if email_key in users:
+            return False
+
+        users[email_key] = {"name": name, "password": password}
+
+        try:
+            with user_file.open("w", encoding="utf-8") as file:
+                json.dump(users, file, indent=4)
+        except OSError as error:
+            messagebox.showerror("Save Error", f"Could not save the account: {error}")
+            return False
+
+        print("User saved!")
+        return True
+
+    main_frame.bind("<Return>", lambda event: register())
+    main_frame.bind("<Escape>", lambda event: reset_inputs())
+    main_frame.bind("<Configure>", lambda event: main_frame.focus_set())
+
     return main_frame
