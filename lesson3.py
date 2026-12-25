@@ -1,5 +1,6 @@
 import json
 import tkinter as tk
+
 from tkinter import messagebox
 
 #from lesson2 import save_user, login_button
@@ -17,7 +18,9 @@ window.grid_columnconfigure(1, weight=1)
 window.grid_rowconfigure(0, weight=1)
 
 left_frame = tk.Frame(window, bg=PURPLE)
+
 left_frame.grid(row=0, column=0, sticky="nsew")
+
 
 tk.Label(left_frame, text="PHOENIX ENTERPRISES", font=("Arial", 12, "bold"), fg=PURPLE, bg="black").pack(pady=(20, 10))
 tk.Label(left_frame, text="Welcome to the Login System", font=("Arial", 12, "bold"), fg=PURPLE, bg="black").pack(pady=(10, 20))
@@ -61,28 +64,27 @@ def show_login():
 
     make_button(right_frame, "LOGIN", login).pack(pady=(15))
     tk.Label(right_frame, text="Don't have an account?", bg=WHITE).pack()
-    tk.Button(right_frame, text="Create Account", font=("Arial", 12, "bold"), fg=PURPLE, bg=WHITE, relief="flat", command=show_register).pack()
+    #tk.Button(right_frame, text="Create Account", font=("Arial", 12, "bold"), fg=PURPLE, bg=WHITE, relief="flat", command=show_register).pack()
 
-def show_register():
-    clear_right()
-    tk.Label(right_frame, text="CREATE ACCOUNT", font=("Arial", 20, "bold"), bg=WHITE).pack(pady=(40, 5))
-    tk.Label(right_frame, text="Create your account", font=("Arial", 12), bg=WHITE, fg="grey").pack(pady=(0, 15))
+#def show_register():
+ #   clear_right()
+  #  tk.Label(right_frame, text="CREATE ACCOUNT", font=("Arial", 20, "bold"), bg=WHITE).pack(pady=(40, 5))
+   # tk.Label(right_frame, text="Create your account", font=("Arial", 12), bg=WHITE, fg="grey").pack(pady=(0, 15))
 
-    name = make_entry(right_frame, "Full Name")
-    email = make_entry(right_frame, "Email Address")
-    password = make_entry(right_frame, "Password")
-    confirm_password = make_entry(right_frame, "Confirm Password")
+    #name = make_entry(right_frame, "Full Name")
+    #email = make_entry(right_frame, "Email Address")
+    #password = make_entry(right_frame, "Password")
+    #confirm_password = make_entry(right_frame, "Confirm Password")
 
-    def register():
-        if len(name.get()) < 3 or "@" not in email.get() or len(password.get()) < 8 or password.get() != confirm_password.get():
-            messagebox.showerror("Error", "Enter valid details and ensure passwords match.")
-        else:
-            messagebox.showinfo("Success", f"Account created for {name.get()}!")
-            show_login()
+    #def register():
+     #   if len(name.get()) < 3 or "@" not in email.get() or len(password.get()) < 8 or password.get() != confirm_password.get():
+      #      messagebox.showerror("Error", "Enter valid details and ensure passwords match.")
+       #   messagebox.showinfo("Success", f"Account created for {name.get()}!")
+         #   show_login()
 
-    make_button(right_frame, "CREATE ACCOUNT", register).pack(pady=(15))
-    tk.Label(right_frame, text="Already have an account?", bg=WHITE).pack()
-    tk.Button(right_frame, text="LOGIN", font=("Arial", 12, "bold"), fg=PURPLE, bg=WHITE, relief="flat", command=show_login).pack()
+    #make_button(right_frame, "CREATE ACCOUNT", register).pack(pady=(15))
+    #tk.Label(right_frame, text="Already have an account?", bg=WHITE).pack()
+    #tk.Button(right_frame, text="LOGIN", font=("Arial", 12, "bold"), fg=PURPLE, bg=WHITE, relief="flat", command=show_login).pack()
 
 def save_user(email, password, name):
     try:
